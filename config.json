@@ -1,0 +1,19 @@
+{
+  "hotkey": "Ctrl+O",
+  "boost_first_field": true,
+  "first_field_weight": 2.0,
+  "other_field_weight": 1.0,
+  "results_limit": 50,
+  "index_refresh_interval_minutes": 30,
+  "default_browser_action": "new_window",
+  "secondary_browser_action": "reuse_window",
+  "show_deck_name": true,
+  "show_tags": false,
+  "strip_html": true,
+  "search_mode": "token_set_ratio",
+  "modal_width": 700,
+  "modal_height": 500,
+  "excerpt_length": 80,
+  "http_server_enabled": true,
+  "http_server_port": 51361
+}

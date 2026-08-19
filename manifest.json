@@ -1,0 +1,11 @@
+{
+  "name": "FlashFind",
+  "package": "flashfind",
+  "author": "User",
+  "version": "1.0.0",
+  "description": "FlashFind-style fuzzy search for your Anki cards. Lightning-fast typo-tolerant search with a floating modal.",
+  "homepage": "",
+  "conflicts": [],
+  "min_point_version": 45,
+  "max_point_version": 9999
+}
