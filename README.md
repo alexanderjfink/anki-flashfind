@@ -54,7 +54,7 @@ Open **Tools → FlashFind Preferences...** to customize:
 | First field weight | Multiplier for first field | 2.0× |
 | Default browser action | `Enter` behavior | New window |
 | HTTP server | Enable REST API | On |
-| HTTP port | API port | 51361 |
+| HTTP port | API port | 52468 |
 
 ## HTTP API
 
@@ -65,7 +65,7 @@ FlashFind exposes a localhost REST API for external integration. The server list
 Search your collection and return ranked results.
 
 ```bash
-curl "http://127.0.0.1:51361/search?q=field+of+the+possible"
+curl "http://127.0.0.1:52468/search?q=field+of+the+possible"
 ```
 
 **Response:**
@@ -99,7 +99,7 @@ curl "http://127.0.0.1:51361/search?q=field+of+the+possible"
 Check server status.
 
 ```bash
-curl "http://127.0.0.1:51361/health"
+curl "http://127.0.0.1:52468/health"
 ```
 
 **Response:**

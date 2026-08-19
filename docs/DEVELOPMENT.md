@@ -118,8 +118,8 @@ To change the version, edit `manifest.json`:
 - [ ] Navigate with ↑/↓, open with Enter and Ctrl+Enter
 - [ ] Open Preferences, change a setting, verify it persists
 - [ ] Rebuild index via menu → no crash
-- [ ] HTTP API: `curl http://127.0.0.1:51361/health` → returns ok
-- [ ] HTTP API: `curl 'http://127.0.0.1:51361/search?q=test'` → returns results
+- [ ] HTTP API: `curl http://127.0.0.1:52468/health` → returns ok
+- [ ] HTTP API: `curl 'http://127.0.0.1:52468/search?q=test'` → returns results
 
 ### Viewing Console Output
 
@@ -179,8 +179,8 @@ Make sure your symlink/copy includes the `libs/` directory and that `__init__.py
 
 Check if the port is already in use:
 ```bash
-lsof -i :51361  # macOS/Linux
-netstat -ano | findstr :51361  # Windows
+lsof -i :52468  # macOS/Linux
+netstat -ano | findstr :52468  # Windows
 ```
 
 Change the port in Preferences or stop the conflicting process.

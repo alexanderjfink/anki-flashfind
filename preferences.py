@@ -199,7 +199,7 @@ class PreferencesDialog(QDialog):
             self.config.get('http_server_enabled', True)
         )
         self.http_port_spin.setValue(
-            self.config.get('http_server_port', 51361)
+            self.config.get('http_server_port', 52468)
         )
 
     def _save(self):

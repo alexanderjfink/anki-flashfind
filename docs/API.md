@@ -9,14 +9,14 @@ Enable/disable the server and change the port in **Tools → FlashFind Preferenc
 | Setting | Default | Range |
 |---------|---------|-------|
 | Enable HTTP server | On | On / Off |
-| Port | 51361 | 1024–65535 |
+| Port | 52468 | 1024–65535 |
 
 When enabled, the server starts automatically when Anki loads. If the port is already in use, FlashFind logs an error to the console but continues running otherwise normally.
 
 ## Base URL
 
 ```
-http://127.0.0.1:51361
+http://127.0.0.1:52468
 ```
 
 All responses are `Content-Type: application/json` with CORS headers (`Access-Control-Allow-Origin: *`) so browser-based tools can call the API without proxying.
@@ -38,7 +38,7 @@ Search your Anki collection and return ranked results.
 #### Example Request
 
 ```bash
-curl "http://127.0.0.1:51361/search?q=%22field+of+the+possible%22"
+curl "http://127.0.0.1:52468/search?q=%22field+of+the+possible%22"
 ```
 
 #### Example Response (200 OK)
@@ -101,7 +101,7 @@ Check whether the server is running and how many notes are indexed.
 #### Example Request
 
 ```bash
-curl "http://127.0.0.1:51361/health"
+curl "http://127.0.0.1:52468/health"
 ```
 
 #### Example Response (200 OK)
@@ -128,7 +128,7 @@ Because the API sends CORS headers, you can call it directly from a browser exte
 
 ```javascript
 async function searchFlashFind(query) {
-  const url = `http://127.0.0.1:51361/search?q=${encodeURIComponent(query)}`;
+  const url = `http://127.0.0.1:52468/search?q=${encodeURIComponent(query)}`;
   const response = await fetch(url);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return await response.json();
@@ -145,7 +145,7 @@ searchFlashFind('"field of the possible"')
 import requests
 
 def search_flashfind(query):
-    r = requests.get("http://127.0.0.1:51361/search", params={"q": query})
+    r = requests.get("http://127.0.0.1:52468/search", params={"q": query})
     r.raise_for_status()
     return r.json()
 

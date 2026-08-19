@@ -226,7 +226,7 @@ def _make_http_handler_class(handler_instance):
     return Handler
 
 
-def start_http_server(search_engine, port: int = 51361):
+def start_http_server(search_engine, port: int = 52468):
     """Start the HTTP API server in a background thread."""
     global _http_server, _http_server_thread
 
@@ -303,7 +303,7 @@ def init_addon():
 
     # Start HTTP API server if enabled
     if config.get('http_server_enabled', True):
-        start_http_server(_search_engine, config.get('http_server_port', 51361))
+        start_http_server(_search_engine, config.get('http_server_port', 52468))
 
     # Warn if rapidfuzz is missing
     if not HAS_RAPIDFUZZ:
