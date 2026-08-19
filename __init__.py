@@ -32,7 +32,7 @@ if os.path.exists(libs_dir) and libs_dir not in sys.path:
 from aqt import mw
 from aqt.qt import (
     QAction, QKeySequence, QShortcut, QTimer, QMessageBox,
-    QObject, QEvent, QApplication
+    QObject, QEvent, QApplication, Qt
 )
 from aqt import gui_hooks
 
@@ -101,54 +101,60 @@ class GlobalHotkeyFilter(QObject):
     def _string_to_key(self, s: str):
         """Convert a key string to Qt.Key enum."""
         s = s.lower()
-        # Letters
+        # Letters: Qt.Key.Key_A, Qt.Key.Key_B, etc.
         if len(s) == 1 and 'a' <= s <= 'z':
-            return getattr(QEvent, 'Key_' + s.upper(), None) or getattr(QEvent, 'Key_' + s.upper())
-        # Digits
+            return getattr(Qt.Key, 'Key_' + s.upper(), None)
+        # Digits: Qt.Key.Key_0, Qt.Key.Key_1, etc.
         if len(s) == 1 and '0' <= s <= '9':
-            return getattr(QEvent, 'Key_' + s, None)
+            return getattr(Qt.Key, 'Key_' + s, None)
         # Common named keys
         mapping = {
-            'o': QEvent.Key.Key_O,
-            'p': QEvent.Key.Key_P,
-            'f': QEvent.Key.Key_F,
-            'k': QEvent.Key.Key_K,
-            'space': QEvent.Key.Key_Space,
-            'return': QEvent.Key.Key_Return,
-            'enter': QEvent.Key.Key_Return,
-            'esc': QEvent.Key.Key_Escape,
-            'tab': QEvent.Key.Key_Tab,
+            'o': Qt.Key.Key_O,
+            'p': Qt.Key.Key_P,
+            'f': Qt.Key.Key_F,
+            'k': Qt.Key.Key_K,
+            'space': Qt.Key.Key_Space,
+            'return': Qt.Key.Key_Return,
+            'enter': Qt.Key.Key_Return,
+            'esc': Qt.Key.Key_Escape,
+            'tab': Qt.Key.Key_Tab,
         }
         return mapping.get(s)
 
     def eventFilter(self, obj, event):
-        if event.type() == QEvent.Type.KeyPress:
-            key = event.key()
-            mods = event.modifiers()
+        try:
+            if event.type() == QEvent.Type.KeyPress:
+                key = event.key()
+                mods = event.modifiers()
 
-            # Check modifier flags
-            has_ctrl = bool(mods & Qt.KeyboardModifier.ControlModifier)
-            has_meta = bool(mods & Qt.KeyboardModifier.MetaModifier)
-            has_alt = bool(mods & Qt.KeyboardModifier.AltModifier)
-            has_shift = bool(mods & Qt.KeyboardModifier.ShiftModifier)
+                # Check modifier flags
+                has_ctrl = bool(mods & Qt.KeyboardModifier.ControlModifier)
+                has_meta = bool(mods & Qt.KeyboardModifier.MetaModifier)
+                has_alt = bool(mods & Qt.KeyboardModifier.AltModifier)
+                has_shift = bool(mods & Qt.KeyboardModifier.ShiftModifier)
 
-            # Match against target
-            if self._target_key and key == self._target_key:
-                mod_match = True
-                if 'ctrl' in self._target_mods and not has_ctrl:
-                    mod_match = False
-                if 'meta' in self._target_mods and not has_meta:
-                    mod_match = False
-                if 'alt' in self._target_mods and not has_alt:
-                    mod_match = False
-                if 'shift' in self._target_mods and not has_shift:
-                    mod_match = False
-                # Also ensure no extra modifiers
-                expected_count = len(self._target_mods)
-                actual_count = sum([has_ctrl, has_meta, has_alt, has_shift])
-                if mod_match and expected_count == actual_count:
-                    show_search_modal()
-                    return True
+                # Match against target
+                if self._target_key and key == self._target_key:
+                    mod_match = True
+                    if 'ctrl' in self._target_mods and not has_ctrl:
+                        mod_match = False
+                    if 'meta' in self._target_mods and not has_meta:
+                        mod_match = False
+                    if 'alt' in self._target_mods and not has_alt:
+                        mod_match = False
+                    if 'shift' in self._target_mods and not has_shift:
+                        mod_match = False
+                    # Also ensure no extra modifiers
+                    expected_count = len(self._target_mods)
+                    actual_count = sum([has_ctrl, has_meta, has_alt, has_shift])
+                    if mod_match and expected_count == actual_count:
+                        print(f"FlashFind: Hotkey '{self.hotkey_str}' triggered")
+                        show_search_modal()
+                        return True
+        except Exception as e:
+            print(f"FlashFind: Error in hotkey event filter: {e}")
+            import traceback
+            traceback.print_exc()
 
         return super().eventFilter(obj, event)
 
